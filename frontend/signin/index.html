@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/signin/style.css">
+    <title>sign in</title>
+</head>
+<body>
+    <main>
+        <h1>Make new account</h1>
+        <form>
+            <div>
+                <label for="username">Name: </label>
+                <input type="text" id="username" name="name" autocomplete="off" value="" class="TextFields" required>
+            </div>
+
+            <div>
+                <label for="password">Password: </label>
+                <input type="password" id="password" name="password" autocomplete="off" value="" class="TextFields" required>
+            </div>
+
+            <div>
+                <input type="submit" value="Create" id="SubBtn">
+                <p id="info"><u>User already exists</u></p>
+            </div>
+
+        </form>
+
+        <script src="/signin/index.js"></script>
+    </main>
+</body>
+</html>

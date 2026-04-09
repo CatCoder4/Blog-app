@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <div id="container">
+            <div id="Top">
+                <div id="TopLeft">
+                    <div id="TopLeftTop">
+                        <!--<div style="background-color: black; width: 150px; height: 150px; border-radius: 75px;"></div>!-->
+                        <img id="ProfilePicture" src="" alt="../ProfilePicture/PlaceHolderPicture.png" style="background-color: black; width: 150px; height: 150px; border-radius: 75px;">
+                        <label for="ProfilePictureUploadInput" class="buttons" id="EditImageButton">Edit image</label>
+                        <input type="file" name="ProfilePictureUploadInput" id="ProfilePictureUploadInput" class="buttons" accept=".png, .jpeg, .jpg">
+                        <p class="text" id="username"><b>username</b></p>
+                    </div>
+                    <div></div>
+                </div>
+
+                <div id="TopRight">
+                    <div>
+                        <button onclick="RevealDropdown()" class="buttons">:</button>
+                        <div id="dropdown">
+                            <ul id="dropdownList">
+                                <li><button class="buttons" id="BanButton">Ban User</button></li>
+                                <li><button class="buttons" id="WarningButton">Issue warning</button></li>
+                                <li><button class="buttons" id="DeleteButton">Delete Post</button></li>
+                                <li><button class="buttons" id="AddFriend">Add friend</button></li>
+                                <li><button class="buttons" id="EditDescription" onclick="ShowEditDescription()">Edit description</button></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="GeneralContainer" style="height: 100%;">
+                        <p class="text"><b>description:</b></p>
+                        <p class="text" contenteditable="false" id="Description"></p>
+                        <button class="buttons" onclick="StopEditDescription()" style="visibility: hidden;" id="ConfirmEditButton">Confirm edit</button>
+                    </div>
+
+                </div>
+            </div>
+            <div id="Bottom">
+                <div class="GeneralContainer">
+                    <button class="buttons" onclick="ShowPosts()">See posts</button>
+                </div>
+                <hr>
+                <div class="GeneralContainer" id="MutualFriendContainer">
+                    <p class="text">mutual friends:</p>
+                    <ul id="MutualFriendList"></ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

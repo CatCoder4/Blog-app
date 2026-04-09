@@ -1,0 +1,63 @@
+main {
+    display: flex;
+    border: 1px black solid;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 30px;
+    padding: 40px 20px 100px 20px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+label {
+    font-family: helvetica;
+    font-size: 17px;
+}
+
+h1 { 
+    font-family: helvetica; 
+}
+
+#info {
+    font-family: helvetica;
+    color: red;
+}
+
+#SubBtn {
+    padding: 5px 15px 5px 15px;
+    border: none;
+    border-radius: 7px;
+    background-color:bisque;
+    transition: padding, 0.3s;
+}
+
+#SubBtn:hover {
+    padding: 8px 20px 8px 20px;
+    background-color:rgb(246, 214, 175);
+}
+
+#SubBtn:active {
+    padding: 11px 23px 11px 23px;
+    background-color:rgb(249, 203, 148);
+}
+
+.TextFields {
+    font-family: helvetica;
+    padding: 3px;
+    font-size: 15px;
+    border-radius: 5px;
+    border: solid 1px black;
+}

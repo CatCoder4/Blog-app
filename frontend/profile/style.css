@@ -1,0 +1,102 @@
+main {
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+#Top {
+    display: flex;
+    background-color: ghostwhite;
+    padding: 25px;
+    border: 1px solid black;
+    column-gap: 125px;
+    height: 400px;
+}
+
+#Bottom {
+    border: 1px solid black;
+    padding: 15px;
+    background-color: ghostwhite;
+    height: 350px;
+}
+
+.text {
+    font-family: helvetica;
+    font-size: 24px;
+}
+
+#TopLeft {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#TopLeftTop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#TopRight {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+#dropdown {
+    position: absolute;
+    right: 730px;
+    
+}
+
+.ListItems {
+    font-family: helvetica;
+    font-size: 20px;
+}
+
+.buttons {
+    border: none;
+    font-family: helvetica;
+    padding: 2px 4px 2px 4px;
+    border-radius: 0.3em;
+    /*background-color: wheat;*/
+    background-color: rgb(228, 244, 249);
+    cursor: pointer;
+    transition: padding 0.3s, background-color 0.2s;
+}
+
+.buttons:hover {
+    padding: 4px 6px 4px 6px;
+    background-color: rgb(245, 215, 160);
+}
+
+.button:active {
+    padding: 4px 6px 4px 6px;
+    background-color: rgb(241, 204, 135);
+}
+
+#dropdownList {
+    display: flex;
+    flex-direction: column;
+    row-gap: 3px;
+}
+
+.GeneralContainer {
+    max-width: 300px;
+    overflow: auto;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+#Description {
+    overflow-wrap: break-word;
+    max-width: 100%;
+    padding: 5px;
+}

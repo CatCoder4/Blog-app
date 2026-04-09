@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/friends/style.css">
+    <title>friends</title>
+</head>
+<body>
+    <main>
+        <header>
+            <input type="text" placeholder="Search.." autocomplete="off" id="SearchInput">
+            <button id="SearchButton" onclick="search()">Search</button>
+        </header>
+
+        <div class="MainContainer">
+            <!--<div class="UserContainer">
+                <div class="userProfilePicture"></div>
+                <p class="Username">ali</p>
+                <button class="AddFriend" onclick="AddFriend(0)">Add as friend</button>
+            </div>-->
+        </div>
+
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
+
+<template id="UserContainerTemplate">
+    <div class="UserContainer">
+        <div class="userProfilePicture"></div>
+        <p class="Username">ali</p>
+        <button class="AddFriend">Add as friend</button>
+    </div>
+</template>
