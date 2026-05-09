@@ -6,7 +6,7 @@ const info = document.getElementById("info")
 const resourceURL = "http://192.168.100.111"
 
 window.onload = () => {
-    if (document.cookie != "") {
+    if (document.cookie.includes("refreshToken") === true) {
         location.replace(resourceURL + ":3000")
     }
     info.style.visibility = "hidden"
@@ -33,6 +33,9 @@ form.addEventListener('submit', async e => {
     info.style.visibility = "hidden"
     const result = await res.json()
     localStorage.setItem("WebsiteAccessToken", JSON.stringify(result.accessToken))
+    if (!document.cookie.includes("Settings=")) {
+        document.cookie = "Settings=" + JSON.stringify({}) + ";path=/"
+    }
     setRefreshCookie(2, JSON.stringify(result.refreshToken))
     location.replace(resourceURL + ":3000")
 })

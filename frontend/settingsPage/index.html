@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/settingsPage/style.css">
+    <title>Settings</title>
+</head>
+<body>
+    <main>
+
+        <div id="SideBar">
+            <div style="display: flex; justify-content: center;">
+                <h3 class="text">Settings menu:</h3>
+            </div>
+            <div id="SettingSelectMenu">
+                <button class="SelectDiv" onclick="ChangeMenu(0)"><p class="text">Profile settings</p></button>
+                <button class="SelectDiv" onclick="ChangeMenu(1)"><p class="text">Account settings</p></button>
+                <button class="SelectDiv" onclick="ChangeMenu(2)"><p class="text">User interface settings</p></button>
+            </div>
+        </div>
+
+        <div id="MainContainer">
+        </div>
+
+        <div id="blurOverlay"></div>
+
+    </main>
+
+    <script src="/settingsPage/index.js"></script>
+</body>
+</html>
+
+
+<template id="ProfileSettings">
+    <div id="SettingContainers">
+        <h1 class="text">Profile settings</h1>
+        <div class="SettingOption">
+            <p class="text">Make account private. Only friends can see your posts</p>
+            <label for="ToggleButton" style="display: flex;">
+                <input type="checkbox" class="Settingtoggle" id="ToggleButton" onchange="TogglePrivate()">
+                <div class="ToggleButton"></div>
+            </label>
+        </div>
+
+        <div class="SettingOption">
+            <p class="text">Change your display name</p>
+            <button class="buttons" onclick="ShowDisplayNameWindow()">Change</button>
+        </div>
+    </div>
+
+</template>
+
+<template id="AccountSettings">
+    <div id="SettingContainers">
+        <h1 class="text">Account settings</h1>
+        <div class="SettingOption">
+            <p class="text">Delete account</p>
+            <button class="buttons" onclick="DeleteAccount()">Delete account</button>
+        </div>
+
+        <div class="SettingOption">
+            <p class="text">Change password</p>
+            <button class="buttons" onclick="ChangePassword()">Change</button>
+        </div>
+    </div>
+
+</template>
+
+<template id="UXSettings">
+    <div id="SettingContainers">
+        <h1 class="text">User interface settings</h1>
+        <div class="SettingOption">
+            <p class="text">Toggle dark mode</p>
+            <label for="ToggleButton" style="display: flex;">
+                <input type="checkbox" class="Settingtoggle" id="ToggleButton" onchange="ToggleDark()">
+                <div class="ToggleButton"></div>
+            </label>
+        </div>
+    </div>
+</template>
+
+<template id="ChangeDisplaynNameWindowTemplate">
+    <div id="ChangeDisplaynNameWindow">
+        <div style="margin-bottom: 15px;">
+            <button class="buttons2" onclick="backOutOfWindow()">Back</button>
+        </div>
+
+        <div>
+            <label for="NewName" class="text">Write your desired display name: </label>
+            <input type="text" id="NewName" class="inputs">
+        </div>
+
+        <div>
+            <label for="retype" class="text">Retype your display name</label>
+            <input type="text" id="retype" class="inputs">
+        </div>
+
+        <div style="margin-bottom: 40px;">
+            <p id="DisplayNameInfo" class="text" style="color: #ff4545;"></p>
+        </div>
+
+        <div>
+            <button class="buttons2" onclick="ChangeDisplayName()">Submit</button>
+        </div>
+    </div>
+</template>
+
+<template id="ChangePasswordWindowTemplate"></template>

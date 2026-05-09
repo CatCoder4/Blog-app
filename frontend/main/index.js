@@ -1,6 +1,3 @@
-const usernameDom = document.getElementById("username")
-const title = document.getElementById("title")
-const content = document.getElementById("PostContent")
 const Logout = document.getElementById("exit")
 const signup = document.getElementById("signUp")
 const dropdown = document.getElementsByClassName("dropdown")[0]
@@ -10,7 +7,7 @@ const createPostContainer = document.getElementById("createPostContainer")
 const overlay = document.getElementById("Overlay")
 const CreatePostForm = document.getElementById("MakePostForm")
 const Inputs = document.querySelectorAll('input[type="text"]')
-let username;
+let AccountUsername;
 let infoUl;
 const resourceURL = "http://192.168.100.111"
 
@@ -23,6 +20,21 @@ overlay.style.display = "none"
 createPostContainer.style.display = "none"
 dropdown.style.visibility = "hidden"
 dropdown.style.block = "none"
+
+const match = document.cookie.match(new RegExp('(^| )' + "Settings" + '=([^;]*)(;|$)'));
+const CookieSettings = JSON.parse(match ? decodeURIComponent(match[2]) : null)
+if (CookieSettings.DarkMode = true) {
+    //DarkMode()
+}
+
+window.addEventListener("pageshow", e => {
+    
+    const ReloadNeeded = e.persisted || performance.getEntriesByType("navigation")[0].type == "back_forward"
+
+    if (ReloadNeeded === true) {
+        location.reload()
+    }
+})
 
 
 window.onload = async function() {
@@ -43,8 +55,9 @@ window.onload = async function() {
 
     let result = await response.json()
     if (result.admin === true) {
-        postsContainer.removeChild(postsContainer.lastChild)
-        postsContainer.removeChild(postsContainer.lastChild)
+        //postsContainer.removeChild(postsContainer.lastChild)
+        //postsContainer.removeChild(postsContainer.lastChild)
+        postsContainer.appendChild(document.createElement('hr'))
         initializeAdminPortal()
         return
     }
@@ -58,13 +71,20 @@ function initilizeStandardFrontend() {
             infoUl[i].style.visibility = "hidden"
     }
     footer.style.display = "none"
-    usernameDom.textContent = "not found"
-    title.textContent = "not found"
-    content.textContent = "you need to log in to view posts"
     Logout.textContent = "log in"
     Logout.onclick = login
     dropdown.children[0].children[2].style.display = "none"
     document.cookie = "refreshToken=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"
+
+    const PostTemplate = document.getElementById("PostTemplate").content.cloneNode(true)
+    const UsernameText = PostTemplate.getElementById("username")
+
+    UsernameText.textContent = "not found"
+
+    PostTemplate.querySelector("h2").textContent = "not found"
+    PostTemplate.getElementById("PostContent").textContent = "you need to log in to view posts"
+
+    postsContainer.appendChild(PostTemplate)
 }
 
 async function initializeAdminPortal() {
@@ -90,7 +110,6 @@ async function Search() {
     while (postsContainer.firstChild && postsContainer.childElementCount > 4) {
         postsContainer.removeChild(postsContainer.lastChild)
     }  
-    console.log(UsernameToSearch)
 
     const response = await fetch(resourceURL + ":3000/SearchUser", {
         headers: {
@@ -107,6 +126,11 @@ async function Search() {
         
     }
 }  
+
+
+function GoToSettings() {
+    location.assign(resourceURL + ":3000/Settings")
+}
 
 function makeUserContainer(username) {
     const userContainer = document.getElementById("UserContainerTemplate").content.cloneNode(true)
@@ -125,11 +149,11 @@ function makeUserContainer(username) {
 
 async function initializeUserInterface(result) {
 
-    signup.textContent = "Delete account"
-    signup.onclick = deleteAccount
+    signup.textContent = "Settings" //"Delete account"
+    signup.onclick = GoToSettings//deleteAccount
 
     let posts = result.posts
-    username = result.username
+    AccountUsername = result.username
 
     const res = await fetch(resourceURL + ":5500/CheckUserBanStatus", {
         headers: {
@@ -137,17 +161,17 @@ async function initializeUserInterface(result) {
             "Authorization": `Bearer ${JSON.parse(localStorage.getItem("WebsiteAccessToken"))}`, 
         },
         method: "PUT",
-        body: JSON.stringify({username: username})
+        body: JSON.stringify({username: AccountUsername})
     })
 
-    console.log(res.status)
+
     if (res.status == 204) {
         document.cookie = "refreshToken=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"
         localStorage.clear()
         location.reload()
     }
     else if(res.status == 201) {
-        window.alert("You've been warned by an admin. Please be respectful")
+        window.alert("You've been warned by an admin. Please be respectful, Continuing may result in a ban")
     }
 
 
@@ -158,35 +182,45 @@ async function initializeUserInterface(result) {
         },
         credentials: 'include',
         method: "POST",
-        body: JSON.stringify({ProfileUsername: username})
+        body: JSON.stringify({ProfileUsername: AccountUsername})
     })
 
     const imageSrc = await response.json()
 
     document.getElementById("UserPfp").src = imageSrc.profilePicturePath
     document.getElementById("UserPfp").onclick = () => {
-        location.assign(resourceURL + ":3000/profile/" + username)
+        location.assign(resourceURL + ":3000/profile/" + AccountUsername)
     }
 
     if (!posts[0]) {
-        usernameDom.textContent = username
-        title.textContent = "You have no posts."
-        content.textContent = "How about you make some."
+        const PostTemplate = document.getElementById("PostTemplate").content.cloneNode(true)
+        const UsernameText = PostTemplate.getElementById("username")
+
+        UsernameText.textContent = AccountUsername
+
+        PostTemplate.querySelector("h2").textContent = "You have no posts."
+        PostTemplate.getElementById("PostContent").textContent = "How about you make some."
+
+        postsContainer.appendChild(PostTemplate)
         return
     }
     for (let i = 0; i < posts.length; i++) {
-        makePost(i, posts)
+        //try {
+            await makePost(i, posts)        
+        //} catch (error) {
+         //   console.error("error in making posts")
+         //   continue  
+        //}
     }
     infoUl = document.getElementsByClassName("infoUl")
     for (let i = 0; i < infoUl.length; i++) {
         infoUl[i].style.visibility = "hidden"
     }
 
-    document.getElementById("StartingPost").style.display = "none" 
+    //DarkMode()
 }
 
 function SeeMore(username) {
-    console.log("you've seen more about", username)
     location.replace(resourceURL + ":3000/profile/" + username)
 }
 
@@ -203,7 +237,50 @@ async function makePost(i, posts) {
 
     const result = await response.json()
 
-    const PostContainer = document.createElement("div")
+    let Username = ""
+    if (result.DisplayName != "") {
+        Username = result.DisplayName
+    }
+    else {
+        Username = posts[i].username
+    }
+
+
+    const PostTemplate = document.getElementById("PostTemplate").content.cloneNode(true)
+    const UserImage = PostTemplate.querySelector("img")
+    const UsernameText = PostTemplate.getElementById("username")
+
+    UserImage.src = result.profilePicturePath
+    UserImage.onclick = () => {
+        location.assign(resourceURL + ":3000/profile/" + posts[i].username)
+    }
+
+    UsernameText.textContent = Username
+
+    if (Username == AccountUsername) {
+        const template = document.getElementById("infoDropdownTemplate")
+        const info = template.content.cloneNode(true)
+        let ul = info.querySelector(".infoUl").querySelectorAll("li")
+        ul[0].addEventListener('click', () => {DeletePost(posts[i].content, posts[i].title)})
+        
+        info.querySelector('.infoDrop').setAttribute("index", i)
+        info.querySelector(".infoDrop").setAttribute("onclick", `showInfoDropdown(${i})`);
+
+
+        PostTemplate.getElementById("InfoHeader").appendChild(info)
+        //PostHeader.appendChild(usernameContainer)
+        //PostHeader.appendChild(document.createElement('div'))
+        //PostHeader.appendChild(info)     
+    }
+
+    PostTemplate.querySelector("h2").textContent = posts[i].title
+    PostTemplate.getElementById("PostContent").textContent = posts[i].content
+
+    postsContainer.appendChild(PostTemplate)
+
+    // ------------------------------------
+
+    /*const PostContainer = document.createElement("div")
 
     const PostHeader = document.createElement("div")
     PostHeader.className = "PostHeader"
@@ -214,7 +291,7 @@ async function makePost(i, posts) {
     const pfp = document.createElement("img")
     pfp.className = "pfp"
     pfp.src = result.profilePicturePath
-    pfp.alt = "../ProfilePicture/PlaceHolderPicture.png"
+    pfp.alt = ""
     pfp.onclick = () => {
         location.assign(resourceURL + ":3000/profile/" + posts[i].username)
     }
@@ -225,17 +302,26 @@ async function makePost(i, posts) {
     usernameContainer.appendChild(pfp)
     usernameContainer.appendChild(username)
 
-    const template = document.getElementById("infoDropdownTemplate")
-    const info = template.content.cloneNode(true)
-    let ul = info.querySelector(".infoUl").querySelectorAll("li")
-    ul[0].addEventListener('click', () => {DeletePost(posts[i].content, posts[i].title)})
-    
-    info.querySelector('.infoDrop').setAttribute("index", i)
-    info.querySelector(".infoDrop").setAttribute("onclick", `showInfoDropdown(${i})`);
+    if (posts[i].username == AccountUsername) {
+        const template = document.getElementById("infoDropdownTemplate")
+        const info = template.content.cloneNode(true)
+        let ul = info.querySelector(".infoUl").querySelectorAll("li")
+        ul[0].addEventListener('click', () => {DeletePost(posts[i].content, posts[i].title)})
+        
+        info.querySelector('.infoDrop').setAttribute("index", i)
+        info.querySelector(".infoDrop").setAttribute("onclick", `showInfoDropdown(${i})`);
 
-    PostHeader.appendChild(usernameContainer)
-    PostHeader.appendChild(document.createElement('div'))
-    PostHeader.appendChild(info)
+
+        PostHeader.appendChild(usernameContainer)
+        PostHeader.appendChild(document.createElement('div'))
+        PostHeader.appendChild(info)     
+    }
+    else {
+        PostHeader.appendChild(usernameContainer)
+        PostHeader.appendChild(document.createElement('div'))
+    }
+
+
 
     const title = document.createElement("h2")
     title.className = "title"
@@ -252,19 +338,18 @@ async function makePost(i, posts) {
     PostContainer.appendChild(title)
     PostContainer.appendChild(postContent)
     PostContainer.appendChild(divider)
-    postsContainer.appendChild(PostContainer)
+    postsContainer.appendChild(PostContainer)*/
 }
 
 async function DeletePost(content, title) {
     if (!window.confirm(`are you sure you wanna delete this post. Post ${title}`)) return false 
-    console.log(content, title, username)
     const response = await fetch(resourceURL + ":3000/deletePost", {
         headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${JSON.parse(localStorage.getItem("WebsiteAccessToken"))}`
         },
         method: "DELETE",
-        body: JSON.stringify({content: content, title: title, username: username})
+        body: JSON.stringify({content: content, title: title, username: AccountUsername})
     })
     location.reload()
 }
@@ -306,7 +391,7 @@ function CancelMakePost() {
 
 async function deleteAccount() {
     if (!window.confirm("Delete account. Are you sure?")) return false
-    if(window.prompt("are you sure, if you are sure type your username") != username) return false
+    if(window.prompt("are you sure, if you are sure type your username") != AccountUsername) return false
     let raw = document.cookie.split("=")[1]
     let token = raw.slice(1, -1)
     const response = await fetch(resourceURL + ":5500/deleteAccount", {
@@ -315,7 +400,7 @@ async function deleteAccount() {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${JSON.parse(localStorage.getItem("WebsiteAccessToken"))}`
         },
-        body: JSON.stringify({username: username, token: token})
+        body: JSON.stringify({username: AccountUsername, token: token})
     })
 
     document.cookie = "refreshToken=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"
@@ -370,7 +455,7 @@ async function handleAddNewPost(e) {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${JSON.parse(localStorage.getItem("WebsiteAccessToken"))}`
         },
-        body: JSON.stringify({Title: title, Content: content, Username: username}),
+        body: JSON.stringify({Title: title, Content: content, Username: AccountUsername}),
         method: "POST"
     })
     if (response.status == 500) {
@@ -379,3 +464,18 @@ async function handleAddNewPost(e) {
     }
     location.reload()
 }
+
+function DarkMode() {
+    document.querySelector("body").style.backgroundColor = "#333234"
+    const text = document.querySelectorAll("p, h2, h3, h4, label")
+    const buttons = document.querySelectorAll("button")
+    text.forEach(paragraph => {
+        paragraph.style.color = "#ffffffc1"
+    })
+    buttons.forEach(button => {
+        button.style.backgroundColor = "#69666a"
+    })
+    document.querySelector("footer").style.backgroundColor = "#848184"
+}
+
+

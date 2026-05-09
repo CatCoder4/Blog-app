@@ -1,0 +1,159 @@
+
+main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 30px;
+    padding: 10px;
+}
+
+.SettingOption {
+    display: grid;
+    /*border: 1px rgba(0, 0, 0, 0.4) solid;*/
+    border-radius: 8px;
+    width: 800px;
+    padding: 25px 10px 25px 10px;
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.15);
+    align-items: center;
+    grid-template-columns: 700px 100px;
+}
+
+.Settingtoggle {
+    height: 0;
+    width: 0;
+    visibility: hidden;
+}
+
+.Settingtoggle:checked + .ToggleButton {
+    background: #9ce287;
+}
+
+.ToggleButton {
+    background-color: #dcdcdc;
+    cursor: pointer;
+    width: 60px;
+    height: 30px;
+    border-radius: 50px;
+    position: relative;
+}
+
+.ToggleButton::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    width: 26px;
+    height: 26px;
+    top: 2px;
+    left: 2px;
+    border-radius: 100px;
+    transition: .3s ease-in-out;
+}
+
+.Settingtoggle:checked + .ToggleButton::after {
+    left: calc(100% - 2px);
+    transform: translateX(-100%);
+}
+
+.Settingtoggle:active  + .ToggleButton::after {
+    width: 35px;
+}
+
+.text {
+    color: rgba(0, 0, 0, 0.6);
+    font-family: helvetica;
+}
+
+#MainContainer {
+    /*border: 1px rgba(0, 0, 0, 0.4) solid;*/
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.4);
+    width: 900px;
+    padding: 10px;
+    max-height: 40%;
+}
+
+#SettingContainers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 5px;
+}
+
+.buttons {
+    width: 90px;
+    height: 40px;
+    border: none;
+    background-color: #dcdcdc;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+    transition: height 0.2s ease-out, width 0.2s ease-out;
+}
+
+.buttons:hover {
+    background-color: #e2c287;
+    width: 100px;
+    height: 45px;
+}
+
+#SideBar {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.4);
+    height: 90vh;
+}
+
+#SettingSelectMenu {
+    display: flex;
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    height: 100%;
+    flex-direction: column;
+    row-gap: 6px;
+}
+
+.SelectDiv {
+    border: none;
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.15);
+    padding: 0 0 0 10px;
+    background-color:rgba(255, 250, 229, 0.4);
+}
+
+.SelectDiv:hover {
+    background-color: #e8dfd2b6;
+}
+
+#blurOverlay {
+    visibility: hidden;
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    z-index: 1;
+}
+
+#ChangeDisplaynNameWindow {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    position: fixed;
+    z-index: 2;
+    padding: 20px;
+    box-shadow: 0px 1px 8px 0 rgba(0, 0, 0, 0.15);
+    left: 700px;
+    background-color: white;
+}
+
+.buttons2 {
+    border: none;
+    padding: 2px 4px 2px 4px;
+    border-radius: 0.3em;
+    background-color: wheat;
+    cursor: pointer;
+    transition: padding 0.3s;
+}
+
+.buttons2:hover {
+    padding: 4px 6px 4px 6px;
+    background-color: rgb(245, 215, 160);
+}
+
+.button2:active {
+    background-color: rgb(241, 204, 135);
+}

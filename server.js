@@ -8,6 +8,7 @@ const mongoose = require("mongoose")
 const app = express()
 const cors = require("cors")
 const multer = require("multer")
+const bcrypt = require("bcrypt")
 
 // middleware
 const authenticateToken = require("./middleware").authenticateToken
@@ -94,6 +95,17 @@ app.get("/friends", (req, res) => [
     })
 ])
 
+// Settings page
+app.get("/settings", (req, res) => {
+    fs.readFile("frontend/settingsPage/index.html", 'utf8', (err, html) => {
+        if (err) {
+            res.send(err)
+        }
+
+        res.send(html)
+    }) 
+})
+
 
 // profile page
 app.get("/profile/:username", (req, res) => {
@@ -104,6 +116,12 @@ app.get("/profile/:username", (req, res) => {
 
         res.send(html)
     })
+})
+
+// get displayName of user
+app.put("/DisplayName", async (req, res) => {
+    const displayName = users.findOne({username: req.body.username}, {DisplayName})[0]
+    res.send(displayName)
 })
 
 
@@ -198,11 +216,34 @@ app.put("/SaveDescription", authenticateToken, CheckRefreshToken, async (req, re
     return res.sendStatus(201)
 })
 
+app.put("/ChangeDisplayName", authenticateToken, CheckRefreshToken, async (req, res) => {
+    await users.updateOne({username: req.user.username}, {"$set": {DisplayName: req.body.NewDisplayName}})
+
+    return res.sendStatus(200)
+})
+
+app.put("/ChangePassword", authenticateToken, CheckRefreshToken, async (req, res) => {
+    const UserInformation = await users.findOne({username: req.user.username}, {password: true})
+    if (await bcrypt.compare(req.body.OldPassword, UserInformation.password) === false) {
+        return res.sendStatus(403)
+    }
+
+    await users.updateOne({username: req.user.username}, {"$set": {password: await bcrypt.hash(req.body.NewPassword, 10)}})
+
+    return res.sendStatus(200)
+})
+
+app.put("/TogglePrivate", authenticateToken, CheckRefreshToken, async (req, res) => {
+
+})
+
 app.post("/AuthorizeAndReturn", authenticateToken, CheckRefreshToken, async (req, res) => {
     const friends = (await users.findOne({username: req.user.username}, {friends: true})).friends
-    const data = (await users.findOne({username: req.body.ProfileUsername}, {description: true, ProfilePicturePath: true}))
+    const data = (await users.findOne({username: req.body.ProfileUsername}, {description: true, ProfilePicturePath: true, DisplayName: true}))
 
-    return res.json({username: req.user.username, admin: req.user.authorization, friends: friends, description: data.description, profilePicturePath: data.ProfilePicturePath})
+    return res.json({username: req.user.username, admin: req.user.authorization, friends: friends, description: data.description, profilePicturePath: data.ProfilePicturePath,
+        DisplayName: data.DisplayName
+    })
 })
 
 app.delete("/deletePost", authenticateToken, CheckRefreshToken, async (req, res) => {

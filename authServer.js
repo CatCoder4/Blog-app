@@ -75,11 +75,12 @@ app.delete("/deleteAccount", authenticateToken, CheckRefreshToken, async(req, re
     if (req.user.username != req.body.username) {
         return res.sendStatus(403)
     }
-    console.log(req.body.username)
-    await User.deleteOne({username: req.body.username})
-    await TokenDB.deleteOne({token: req.body.token})
-    await Posts.deleteMany({username: req.body.username})
-    await User.updateMany({friends: [req.body.username]}, {'$pull': {friends: req.body.username}})
+
+    console.log(req.user.username)
+    await User.deleteOne({username: req.user.username})
+    await TokenDB.deleteOne({token: req.user.token})
+    await Posts.deleteMany({username: req.user.username})
+    await User.updateMany({friends: [req.user.username]}, {'$pull': {friends: req.user.username}})
     res.sendStatus(204)
 })
 
@@ -138,7 +139,15 @@ app.post('/users', async (req, res) => {
     }
     try {
         const HashedPassword  = await bcrypt.hash(req.body.password, 10)
-        await User.create({ username: req.body.username, password: HashedPassword, friends: [], ProfilePicturePath: "", BanStatus: false, WarningStatus: false})
+        await User.create({ 
+            username: req.body.username, 
+            password: HashedPassword,
+            friends: [],
+            ProfilePicturePath: "",
+            BanStatus: false,
+            WarningStatus: false,
+            DisplayName: "", 
+            Private: false})
         
         const response = await fetch(resourceURL + ":5500/users/login", {
             headers: {

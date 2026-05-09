@@ -11,8 +11,8 @@
         <div>
             <div id="header">
                 <div>
-                    <img src="" alt="../ProfilePicture/PlaceHolderPicture.png" class="pfp" id="UserPfp">
-                </div>
+                    <img src="" alt="" class="pfp" id="UserPfp">
+                </div> 
                 <div></div>
                 <div id="buttonContainer">
                     <button id="options" class="buttons" onclick="ShowDropdown()">
@@ -37,19 +37,6 @@
             <div class="blurOverlay" id="Overlay"></div>
 
             <div id="Posts">
-                <hr>
-                <div id="StartingPost">
-                    <div class="PostHeader" id="PostHeader">
-                        <div class="usernameContainer">
-                            <div class="pfp" id="pfp"></div>
-                            <p class="username" id="username">jas</p>
-                        </div>
-                        <div></div>
-                    </div>
-                    <h2 class="title" id="title"></h2>
-                    <p class="PostContent" id="PostContent"></p>
-                </div>
-
             </div>
 
             <div id="createPostContainer">
@@ -123,5 +110,23 @@
 <template id="AdminHeaderTemplate">
     <div class="HeaderContainer">
         <h1 class="HeaderText"><u>Admin portal</u></h1>
+    </div>
+</template>
+
+<template id="PostTemplate">
+    <hr>
+    <div>
+        <div class="PostHeader" id="PostHeader">
+            <div class="usernameContainer">
+                <img src="" alt="" class="pfp" id="UserPfp">
+                <p class="username" id="username"></p>
+            </div>
+            <div></div>
+            <div id="InfoHeader">
+
+            </div>
+        </div>
+            <h2 class="title" id="title"></h2>
+            <p class="PostContent" id="PostContent"></p>
     </div>
 </template>

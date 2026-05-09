@@ -30,6 +30,11 @@ main {
     font-size: 24px;
 }
 
+#DisplayName { 
+    font-size: 16px;
+    margin: 0;
+}
+
 #TopLeft {
     display: flex;
     flex-direction: column;

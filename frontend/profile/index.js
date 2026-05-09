@@ -36,6 +36,10 @@ window.onload = async function() {
 
     const result = await response.json()
 
+    if (result.DisplayName != "") {
+        document.getElementById("DisplayName").textContent = result.DisplayName
+    }
+
     if (usernameText.textContent == result.username) {
         MutualFriendContainer.style.display = "none"
     }
